@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "xieger",
+  "version": "1.0",
+
+  "description": "extension to save 4chan thread watcher, and more in the future",
+  "permissions": [ "tabs", "storage", "cookies", "notifications" ],
+  "browser_specific_settings": {
+	"gecko": {
+	}
+  },
+
+  "host_permissions": [
+	"https://boards.4chan.org/*",
+	"file:///*/hub/*"
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "64": "icons/64.png"
+  },
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "xige@mozilla.org",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+
+  "background": {
+	"scripts": ["background-script.js"],
+	"type": "module"
+  },
+"action": {
+    "default_icon": "icons/16.png",
+    "default_title": "xieger"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://boards.4chan.org/*"],
+	  "js": ["content_script/takethreads.js"]
+    },
+	{
+      "matches": ["file:///*/hub/*"],
+	  "js": ["content_script/givethreads.js"]
+    }
+  ]
+}
