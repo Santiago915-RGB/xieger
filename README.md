@@ -1,4 +1,6 @@
 # xieger
+<img src="https://i.ibb.co/xqcJBG78/xiegerbanner.png"/>
+
 Source code of a extension that gives information from sites saved threads and displays them in a startpage
 
 You should have a startpage in a folder named hub, to access the thread data you could use
